@@ -25,14 +25,14 @@ Sameep demonstrates the main pages and interactions of a small online shopping e
 
 ## 2. Project Structure
 
-The project is a static site: HTML pages are at the root, shared styles and scripts are also at the root, and visual assets are stored in `image/` and `logo/`.
+The current project inventory contains 31 HTML pages, 4 shared CSS files, and 9 JavaScript files. It is a static site: HTML pages are at the root, shared styles and scripts are also at the root, and visual assets are stored in `image/` and `logo/`.
 
 ```text
 College project/
 ├── Address.html
 ├── OTP.html
-├── Untitled-1.html
 ├── aboutus.html
+├── README.md
 ├── allpage.html
 ├── baby-product.html
 ├── beauty.html
@@ -146,7 +146,6 @@ The following table covers every HTML file in the project. “Shared account ren
 |---|---|
 | `Address.html` | Saved-address account page. The source contains an address-mode mount point; `account-pages.js` renders add/edit/remove/default-address controls and validates address fields. Uses the shared sidebar and account styles. |
 | `OTP.html` | Four-digit OTP demonstration form with VERIFY, resend, and Back to Login links. The input has HTML constraints, but VERIFY navigates to `index.html` directly; no OTP verification or resend service is implemented. |
-| `Untitled-1.html` | Standalone product-card demonstration for a cloth item, with an image, price/details, and Add to cart button. The button has no cart handler. Loads shared sidebar styling/script and the local icon renderer. |
 | `aboutus.html` | About/account information page rendered by the `about` mode of `account-pages.js`; the HTML itself is a dynamic mount point. Sidebar navigation is shared. |
 | `allpage.html` | Sidebar and category-navigation prototype with a fixed header, logo/location placeholder, category tabs, and collapse control. Inline JavaScript toggles the sidebar and handles prototype navigation; some prototype destinations/controls are inconsistent or placeholders. |
 | `baby-product.html` | Baby-products collection page with shared collection header, logo/location, and category tabs. Its product grid is populated by `category-products.js` with the baby collection. |
@@ -185,11 +184,10 @@ The following table covers every HTML file in the project. “Shared account ren
 
 ## 4. HTML Tags Used
 
-The following tags appear in the page markup. Some additional elements, including SVG icons and dynamically rendered product/account components, are created at runtime by JavaScript.
+Pages begin with the HTML5 `<!doctype html>` declaration; this is a document declaration, not an element tag. The table covers tags present in source HTML as well as tags created by the project's scripts, which are identified in the use column.
 
 | Tag | Purpose and project use | Example |
 |---|---|---|
-| `<!doctype html>` | Declares an HTML5 document. | `<!doctype html>` at the start of page files. |
 | `<html>` | Root element; pages specify their language. | `<html lang="en">` |
 | `<head>` | Holds metadata, title, stylesheets, and scripts. | Each page's document head. |
 | `<meta>` | Provides character encoding and viewport settings. | `<meta name="viewport" content="width=device-width, initial-scale=1.0">` |
@@ -204,7 +202,10 @@ The following tags appear in the page markup. Some additional elements, includin
 | `<nav>` | Groups page, category, or account navigation links. | Category tabs and sidebar links. |
 | `<section>` | Groups a major thematic area. | Explore category grid or a product section. |
 | `<div>` | Generic layout and dynamic-content container. | Cart summary and product grid wrappers. |
-| `<h1>`–`<h4>` | Headings for page titles, sections, and cards. | Explore title and product/category headings. |
+| `<h1>` | Main page heading. | Explore page title. |
+| `<h2>` | Major section or product-card heading. | “Browse categories” and product names. |
+| `<h3>` | Nested section or item heading. | Used for secondary content headings. |
+| `<h4>` | Smaller nested heading used in page content. | Used by some account/header content. |
 | `<p>` | Descriptive and supporting text. | Product summaries and status messages. |
 | `<span>` | Inline labels, prices, badges, and icons. | Product rating and price labels. |
 | `<small>` | Secondary compact text. | Category descriptions and supporting account text. |
@@ -224,8 +225,12 @@ The following tags appear in the page markup. Some additional elements, includin
 | `<ul>` | Unordered navigation or list structure. | Sidebar menu list. |
 | `<li>` | Individual entry in list-based navigation. | A navigation item inside `<ul>`. |
 | `<article>` | Product/card content unit; used in product markup and generated cards. | A product card/article. |
+| `<output>` | Displays a calculated quantity/value in dynamically rendered cart content. | Cart quantity or total output created by JavaScript. |
+| `<details>` | Expandable disclosure component created by account-page rendering. | Dynamic account details section. |
+| `<summary>` | Visible heading/control for a `<details>` disclosure. | Summary for a dynamic account section. |
+| `<svg>` | Vector icon markup created by `lucide-offline.js` from icon placeholders. | Inline navigation or product icon. |
 
-JavaScript also creates DOM elements at runtime, including local inline `<svg>` icons and dynamic cart/account/product controls. These generated elements are not necessarily present in the original HTML source.
+JavaScript also creates other DOM elements at runtime, including cart/product/account controls. Not every generated element appears in the original HTML source.
 
 ## 5. CSS Properties and Styling
 
@@ -240,20 +245,22 @@ Styles are split between shared stylesheets and page-level `<style>` blocks. The
 
 ### Layout, color, and sizing
 
-- Flexbox and CSS Grid build sidebars, headers, forms, category grids, product rows, account layouts, and checkout/order-summary columns.
+- Flexbox and CSS Grid build sidebars, headers, forms, category grids, product rows, account layouts, and checkout/order-summary columns. Related properties include `flex-direction`, `flex-wrap`, `flex-grow`, `flex-shrink`, `flex-basis`, `grid-template-columns`, `grid-template-rows`, `grid-column`, `grid-row`, `place-items`, `align-content`, and `align-self`.
 - `position: fixed`, `sticky`, `absolute`, and `relative` control floating sidebars, headers, card overlays, and in-page anchors. `z-index` manages stacking.
-- `display`, `flex`, `grid-template-columns`, `grid-template-rows`, `gap`, `align-items`, and `justify-content` control layout.
-- `width`, `height`, `min-width`, `min-height`, `max-width`, and `aspect-ratio`, along with `margin`, `padding`, `inset`, and `box-sizing`, establish dimensions and spacing.
-- Background colors, linear gradients, and translucent overlays establish the warm palette and improve text contrast over images.
-- `border`, `border-radius`, and `box-shadow` distinguish panels, forms, cards, and sidebar controls.
-- Typography uses `font-family`, `font-size`, `font-weight`, `line-height`, `color`, `text-align`, and letter spacing. The site uses system fonts rather than a downloaded font family.
-- `overflow`, `text-overflow`, `white-space`, and `object-fit` manage scrolling, clipped labels, and image presentation.
+- `display`, `gap`, `align-items`, `align-content`, `align-self`, `justify-content`, and `justify-items` control layout.
+- `width`, `height`, `min-width`, `min-height`, `max-width`, `max-height`, and `aspect-ratio`, along with `margin`, `padding`, `inset`, `top`, `right`, `bottom`, `left`, and `box-sizing`, establish dimensions and spacing. `var()`, `calc()`, `min()`, and `max()` are used in responsive sizing.
+- Background colors, images, radial/linear gradients, opacity, and translucent overlays establish the warm palette and improve text contrast over images. `backdrop-filter` and `isolation` are used for selected panel/layer effects.
+- `border` and its side-specific forms, `border-radius`, and `box-shadow` distinguish panels, forms, cards, and sidebar controls.
+- Typography uses `font`, `font-family`, `font-size`, `font-weight`, `font-style`, `line-height`, `color`, `text-align`, `letter-spacing`, `text-transform`, and `text-decoration`. The site uses system fonts rather than a downloaded font family.
+- `overflow`, `overflow-x`, `overflow-y`, `overflow-wrap`, `text-overflow`, `white-space`, `line-clamp`, `-webkit-line-clamp`, `-webkit-box-orient`, `object-fit`, and `object-position` manage scrolling, clipped labels, and image presentation.
+- `cursor`, `appearance`, `resize`, `pointer-events`, and `visibility` customize form controls and interaction states. `fill`, `stroke`, and `stroke-width` style icon artwork.
+- `scroll-behavior`, `scroll-snap-type`, `scroll-snap-align`, `scrollbar-width`, and WebKit scrollbar pseudo-elements style scrollable navigation and product rows.
 
 ### Interaction and responsive design
 
-- `transition` and `transform` are used for selected hover/focus interactions; animation keyframes are used for loading indicators on login/OTP demonstrations.
-- `outline` and focus rings make keyboard-focused form controls and links visible.
-- Fixed and sticky layouts are adjusted with media queries, commonly at 980px, 700px, 600px, and 380px. These rules narrow/hide sidebar labels, change grid columns, stack form layouts, and resize headers and controls.
+- `transition` and `transform` are used for selected hover/focus interactions; `@keyframes` animations provide loading indicators on login/OTP demonstrations.
+- `outline` and `outline-offset` focus rings make keyboard-focused form controls and links visible. `:hover`, `:active`, `:focus`, `:focus-visible`, `:disabled`, `:last-child`, `:has(...)`, `[hidden]`, `::before`, and `::after` provide state styling and decorative layers.
+- Fixed and sticky layouts are adjusted with media queries, commonly at 980px, 700px, 600px, and 380px. These rules narrow/hide sidebar labels, change grid columns, stack form layouts, and resize headers and controls. Reduced-motion styling is also used on account UI.
 - The category cards use rounded corners, image backgrounds with `object-fit: cover`, and a gradient overlay for text contrast. Their hover lift/shadow effect has been removed.
 
 ### Shared stylesheet responsibilities
@@ -289,6 +296,15 @@ Several pages also contain inline JavaScript:
 - `order-tracking.html` reads an order ID from the URL and advances its local status timeline.
 - `login.html` validates a phone number and simulates a delayed login-to-OTP transition.
 - `wallet.html` validates top-up amounts and changes a local demo balance.
+
+### Functions and event-driven behavior
+
+- `ShopCart` provides `readItems`, `writeItems`, `getItems`, `add`, `setQuantity`, `remove`, and `clear`; `ShopWishlist` provides wishlist toggling and button-state synchronization.
+- `ShopOrders` provides `validateOrder`, `getAll`, `save`, `create`, `getById`, and `advance`.
+- Page scripts attach click, input, and form-submit handlers to quantity buttons, wishlist buttons, forms, sidebar controls, and order actions. Cart/order/account changes are communicated with custom events and, where used, the browser `storage` event.
+- Checkout, login, wallet, and account forms perform client-side checks. This is demo validation only; it is not a substitute for server-side validation.
+- Horizontal product rows and category tabs can scroll; CSS scroll snapping is used on product rows. The project does not implement a separate carousel/slider with timed slides.
+- Search is an intentionally documented gap: `search.html` has a search field but no filtering event handler.
 
 ### Browser storage and events
 

@@ -183,7 +183,7 @@
     renderIcons();
   } else {
     const iconScript = document.createElement("script");
-    iconScript.src = "https://unpkg.com/lucide@latest";
+    iconScript.src = "lucide-offline.js";
     iconScript.onload = renderIcons;
     iconScript.onerror = () => {
       console.error("Unable to load Lucide icons for the site navigation.");

@@ -82,9 +82,17 @@
   productRow.className = "products-container";
   productRow.setAttribute("aria-label", `${collection?.title || heading?.textContent || "Collection"} products`);
 
-  function makeProductImage(emoji, name) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect width="240" height="240" fill="#f5e6d3"/><text x="120" y="145" text-anchor="middle" font-size="112">${emoji}</text></svg>`;
-    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  const categoryImages = [
+    "2d724573-d523-4979-96b2-8673a7288757.jpeg",
+    "4f56106f-af2a-4233-94a8-53b52ffdded5.jpeg",
+    "f43f529c-e2bd-416e-8cd7-93b34f7b055e.jpeg",
+    "f79ba39f-79d6-4ef4-82d6-3122432951ed.jpeg",
+    "2cea59a9-78f2-4223-8cfb-15cab1cbe6a8.jpg",
+    "3b0ce887-3b38-4450-b7da-9da0ad8b799d.png"
+  ];
+
+  function makeProductImage(emoji, name, index) {
+    return `image/${categoryImages[index % categoryImages.length]}`;
   }
 
   products.forEach((product, index) => {
@@ -96,7 +104,7 @@
     const imageWrap = document.createElement("div");
     imageWrap.className = "card-image";
     const image = document.createElement("img");
-    image.src = makeProductImage(product.image, product.name);
+    image.src = makeProductImage(product.image, product.name, index);
     image.alt = product.name;
     imageWrap.append(image);
 

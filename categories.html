@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Explore Categories</title>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="lucide-offline.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -348,6 +348,80 @@
       }
 
     }
+    /* Explore category cards */
+    .explore-content {
+      display: grid;
+      gap: 12px;
+      width: 100%;
+      padding: 20px 0 8px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 220px));
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .category-card {
+      position: relative;
+      display: flex;
+      min-height: 220px;
+      align-items: flex-end;
+      overflow: hidden;
+      border: 1px solid #eadbd0;
+      border-radius: 18px;
+      background: #fff;
+      isolation: isolate;
+      text-decoration: none;
+    }
+
+    .category-card:focus-visible {
+      outline: 3px solid rgba(190, 130, 130, 0.42);
+      outline-offset: 3px;
+    }
+
+    .category-card img {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .category-card::after {
+      position: absolute;
+      inset: 35% 0 0;
+      z-index: -1;
+      background: linear-gradient(180deg, transparent, rgba(42, 31, 28, 0.82));
+      content: "";
+    }
+
+    .category-card-info {
+      width: 100%;
+      padding: 18px;
+      color: #fff;
+    }
+
+    .category-card h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .category-card p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 600px) {
+      .explore-content { padding-top: 12px; }
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .category-card { min-height: 190px; }
+    }
   </style>
   <link rel="stylesheet" href="site-sidebar.css">
 </head>
@@ -387,6 +461,64 @@
         GitHub <span aria-hidden="true">↗</span>
       </a>
     </header>
+
+    <section class="explore-content" aria-labelledby="browse-heading">
+      <h2 id="browse-heading">Browse categories</h2>
+      <div class="category-grid">
+        <a class="category-card" href="fresh.html" data-name="fresh groceries fruits vegetables">
+          <img src="image/Onion.webp" alt="Fresh groceries">
+          <div class="category-card-info"><h2>Fresh</h2><p>Fruit, vegetables & daily groceries</p></div>
+        </a>
+        <a class="category-card" href="cafe.html" data-name="cafe coffee snacks beverages">
+          <img src="image/Diet-Coke-Can-Cola-Sparkling-Soft-Drink-The-Coca-Cola-Company.webp" alt="Cafe and beverages">
+          <div class="category-card-info"><h2>Cafe</h2><p>Coffee, snacks & refreshing drinks</p></div>
+        </a>
+        <a class="category-card" href="electronics.html" data-name="electronics gadgets appliances">
+          <img src="image/4e5238de-adc2-4f0e-a1f7-0e9f6b9b29d4.jpeg" alt="Electronics">
+          <div class="category-card-info"><h2>Electronics</h2><p>Smart gadgets and everyday appliances</p></div>
+        </a>
+        <a class="category-card" href="mobiles.html" data-name="mobiles phones accessories">
+          <img src="image/2d724573-d523-4979-96b2-8673a7288757.jpeg" alt="Mobiles">
+          <div class="category-card-info"><h2>Mobiles</h2><p>Phones, cases & charging accessories</p></div>
+        </a>
+        <a class="category-card" href="fashion.html" data-name="fashion clothing women dresses">
+          <img src="image/3b0ce887-3b38-4450-b7da-9da0ad8b799d.png" alt="Fashion clothing">
+          <div class="category-card-info"><h2>Fashion</h2><p>Trendy clothing and accessories</p></div>
+        </a>
+        <a class="category-card" href="mens.html" data-name="mens men shirts denim footwear">
+          <img src="image/f43f529c-e2bd-416e-8cd7-93b34f7b055e.jpeg" alt="Mens fashion">
+          <div class="category-card-info"><h2>Men's</h2><p>Shirts, denim, footwear & essentials</p></div>
+        </a>
+        <a class="category-card" href="beauty.html" data-name="beauty makeup cosmetics">
+          <img src="image/2d268e0b-f941-44b8-b6bc-7e864009b83d.jpg" alt="Beauty products">
+          <div class="category-card-info"><h2>Beauty</h2><p>Makeup, grooming & personal care</p></div>
+        </a>
+        <a class="category-card" href="skincare.html" data-name="skincare skin serum lotion sunscreen">
+          <img src="image/Dove-Gentle-Nourishing-Body-Wash-24H-Moisture-Lock-For-Sensitive-Skin.webp" alt="Skincare products">
+          <div class="category-card-info"><h2>Skincare</h2><p>Cleansers, serums & daily essentials</p></div>
+        </a>
+        <a class="category-card" href="toys.html" data-name="toys games kids children">
+          <img src="image/4f56106f-af2a-4233-94a8-53b52ffdded5.jpeg" alt="Toys and games">
+          <div class="category-card-info"><h2>Toys & Games</h2><p>Fun finds for curious little minds</p></div>
+        </a>
+        <a class="category-card" href="baby-product.html" data-name="baby products newborn essentials">
+          <img src="image/p1.jpeg" alt="Baby products">
+          <div class="category-card-info"><h2>Baby Products</h2><p>Gentle care for babies and toddlers</p></div>
+        </a>
+        <a class="category-card" href="special.html" data-name="special gifts hampers seasonal">
+          <img src="image/e907fc8c-92d6-415a-84aa-6f90b6e35e41.jpg" alt="Special gifts">
+          <div class="category-card-info"><h2>Special</h2><p>Gift hampers and limited collections</p></div>
+        </a>
+        <a class="category-card" href="index.html" data-name="home decor essentials living">
+          <img src="image/Happi-Planet-Kitchen-Cleaner-Spray-Suitable-for-Stoves-Chimneys-Appliances-Cabinets.webp" alt="Home essentials">
+          <div class="category-card-info"><h2>Home</h2><p>Cleaning, decor & everyday living</p></div>
+        </a>
+        <a class="category-card" href="index.html" data-name="all shop everything products">
+          <img src="image/Red-Bull-Energy-Drink-Ready-To-Drink-Beverage.webp" alt="All products">
+          <div class="category-card-info"><h2>All Products</h2><p>Browse everything available at Sameep</p></div>
+        </a>
+      </div>
+    </section>
   </main>
   <script>
     lucide.createIcons();
